@@ -1,14 +1,35 @@
+<div align="center">
+
 # Linux USB Security Token
 
-[English](README.md)
+Autenticação e controle de sessões Linux com um pendrive comum.
 
-Os exemplos usam marcadores para o número de série do dispositivo e o UUID do volume.
+![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=flat-square&logo=debian&logoColor=white)
+![GNOME](https://img.shields.io/badge/GNOME-GDM-4A86CF?style=flat-square&logo=gnome&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-Shell-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+![PAM](https://img.shields.io/badge/PAM-pam__usb-475569?style=flat-square)
+![udev](https://img.shields.io/badge/Linux-udev-334155?style=flat-square&logo=linux&logoColor=FCC624)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
+
+[![Read in English](https://img.shields.io/badge/READ%20IN%20ENGLISH-2563EB?style=for-the-badge)](README.md)
+
+</div>
+
+[Etapas](#documentação-e-ordem-das-etapas) · [Comportamento final](#comportamento-final) · [Limitações](#escopo-e-limitações) · [Recuperação](#recuperação-rápida) · [Créditos](#créditos-e-origem)
+
+## Visão geral
 
 Projeto educacional sobre o uso de um pendrive comum para controle de sessões e autenticação no Linux.
 
-**Origem do fork.** Este repositório padroniza os idiomas do projeto [rique-decoder/linux-usb-security-token](https://github.com/rique-decoder/linux-usb-security-token). O projeto original recebe os créditos pela arquitetura GDM/PAM/udev e pela validação em hardware. A tradução e a renomeação dos utilitários preservam essa arquitetura.
+| Componente | Finalidade |
+| --- | --- |
+| GDM + PAM + pam_usb | Exigir o pendrive cadastrado e a senha no login gráfico |
+| udev + Bash + loginctl | Solicitar o bloqueio da sessão ao remover o pendrive |
+| TTY | Preservar uma via de recuperação por senha |
 
-**Estado registrado.** O mantenedor original validou o Método 02 — Parte 02 no Debian 13 instalado em um Lenovo IdeaPad 3i, inclusive após reiniciar. O GDM exige o pendrive e a senha. Retirar o pendrive bloqueia a sessão gráfica. Reconectá-lo mantém a sessão bloqueada.
+**Estado registrado:** o mantenedor original validou o Método 02, Parte 02, no Debian 13 instalado em um Lenovo IdeaPad 3i, inclusive após reiniciar. O GDM exige o pendrive e a senha. Retirar o pendrive bloqueia a sessão gráfica; reconectá-lo não a desbloqueia automaticamente.
+
+> **Projeto educacional.** Um pendrive comum não equivale a um token FIDO2/U2F. Leia as limitações e a recuperação antes de alterar o PAM. Os exemplos usam marcadores para números de série e UUIDs.
 
 ## Documentação e ordem das etapas
 
@@ -116,10 +137,18 @@ O diretório `scripts/` contém as ferramentas. Os testes em `tests/` usam arqui
 * [loginctl](https://manpages.debian.org/trixie/systemd/loginctl.1.en.html)
 * [udev](https://manpages.debian.org/trixie/udev/udev.7.en.html)
 
-O usuário realizou e confirmou os testes de autenticação e reinicialização no notebook. A revisão da documentação não realizou alterações remotas na máquina.
+O mantenedor original realizou e confirmou os testes de autenticação e reinicialização no notebook. A revisão da documentação não realizou alterações remotas na máquina.
 
-## Idiomas deste fork
+## Idiomas do projeto
 
 O inglês é a referência para código, nomes de arquivos, saídas das ferramentas e documentação técnica. Os guias também estão disponíveis em português brasileiro. O Git preserva os documentos históricos originais. Títulos e descrições de pull requests podem ser escritos em português brasileiro para facilitar a revisão pelo mantenedor.
 
 Os arquivos auxiliares podem ser renomeados, mas interfaces do Linux como `gdm-password`, `pam_usb.so`, `/etc/pam.d/common-auth` e `/etc/udev/rules.d/80-usb.rules` mantêm seus nomes reais. A arquitetura educacional de GDM e TTY continua a mesma.
+
+## Créditos e origem
+
+**Projeto original:** [rique-decoder/linux-usb-security-token](https://github.com/rique-decoder/linux-usb-security-token), de Henrique C. de Andrade.
+
+Esta versão é derivada do projeto original. A arquitetura GDM/PAM/udev e a validação em hardware são creditadas ao autor original. As contribuições desta versão incluem reorganização da documentação, tradução, padronização de idiomas e apresentação visual. A tradução e a renomeação dos utilitários não constituem um redesenho do sistema de autenticação.
+
+A licença [MIT](LICENSE), os avisos de direitos autorais e o histórico original são preservados.

@@ -1,14 +1,35 @@
+<div align="center">
+
 # Linux USB Security Token
 
-[Português (Brasil)](README.pt-BR.md)
+Linux session control and authentication using a standard USB flash drive.
 
-Device serials and volume UUIDs are represented by placeholders in the examples.
+![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=flat-square&logo=debian&logoColor=white)
+![GNOME](https://img.shields.io/badge/GNOME-GDM-4A86CF?style=flat-square&logo=gnome&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-Shell-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+![PAM](https://img.shields.io/badge/PAM-pam__usb-475569?style=flat-square)
+![udev](https://img.shields.io/badge/Linux-udev-334155?style=flat-square&logo=linux&logoColor=FCC624)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
+
+[![Leia em português](https://img.shields.io/badge/LEIA%20EM%20PORTUGU%C3%8AS-009C3B?style=for-the-badge)](README.pt-BR.md)
+
+</div>
+
+[Stages](#documentation-and-stage-order) · [Final behavior](#final-behavior) · [Limitations](#scope-and-limitations) · [Recovery](#quick-recovery) · [Credits](#credits-and-origin)
+
+## Overview
 
 Educational project demonstrating how to use a standard USB flash drive for session control and authentication on Linux.
 
-**Fork note:** This repository is a language-standardized fork of [rique-decoder/linux-usb-security-token](https://github.com/rique-decoder/linux-usb-security-token). The original developer's GDM/PAM/udev design and hardware validation remain credited to the upstream project; renaming and translating helper files is not a redesign of that authentication system.
+| Component | Purpose |
+| --- | --- |
+| GDM + PAM + pam_usb | Require the registered USB drive and password for graphical login |
+| udev + Bash + loginctl | Request session locking when the USB drive is removed |
+| TTY | Preserve password-based recovery access |
 
-**Current status:** Method 02 — Part 02 validated on Debian 13 installed on a Lenovo IdeaPad 3i, including post-reboot testing. GDM requires USB flash drive + password; removing the USB drive locks the graphical session, and reconnecting it does not automatically unlock it.
+**Recorded status:** Method 02, Part 02, was validated by the original maintainer on Debian 13 installed on a Lenovo IdeaPad 3i, including post-reboot testing. GDM requires the USB flash drive and password. Removing the drive locks the graphical session; reconnecting it does not automatically unlock it.
+
+> **Educational project.** A standard flash drive is not equivalent to a FIDO2/U2F hardware token. Read the limitations and recovery instructions before modifying PAM. Device serials and volume UUIDs are represented by placeholders in the examples.
 
 ## Documentation and Stage Order
 
@@ -116,10 +137,18 @@ The `scripts/` directory contains the tools, and `tests/` contains checks execut
 * [loginctl](https://manpages.debian.org/trixie/systemd/loginctl.1.en.html)
 * [udev](https://manpages.debian.org/trixie/udev/udev.7.en.html)
 
-Authentication and reboot tests were performed and confirmed by the user on the laptop. This documentation revision does not perform remote changes on the machine.
+Authentication and reboot tests were performed and confirmed by the original maintainer on the laptop. This documentation revision does not perform remote changes on the machine.
 
-## Working language in this fork
+## Working language
 
 English is the canonical language for code, filenames, helper output and technical documentation. Brazilian Portuguese editions accompany the English guides; the original historical documents remain available through Git history. Pull request titles and descriptions may use Brazilian Portuguese for easier maintainer review.
 
 Project helper files may be renamed, but Linux system interfaces such as `gdm-password`, `pam_usb.so`, `/etc/pam.d/common-auth` and `/etc/udev/rules.d/80-usb.rules` retain their real names. The educational GDM/TTY architecture is unchanged.
+
+## Credits and origin
+
+**Original project:** [rique-decoder/linux-usb-security-token](https://github.com/rique-decoder/linux-usb-security-token), by Henrique C. de Andrade.
+
+This version is derived from the original project. The GDM/PAM/udev architecture and hardware validation are credited to the original author. Contributions in this version include documentation organization, translation, language standardization and visual presentation. Translating and renaming helper files does not constitute a redesign of the authentication system.
+
+The [MIT license](LICENSE), copyright notices and original history are preserved.
